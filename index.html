@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>IndoorFlow MVP</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>IndoorFlow</h1>
+      <p>Sistema de mídia indoor — MVP</p>
+    </div>
+    <button id="btnPlayer" class="primary">Abrir Player</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="clientes">Clientes</button>
+    <button class="tab" data-tab="telas">Telas</button>
+    <button class="tab" data-tab="midias">Mídias</button>
+    <button class="tab" data-tab="campanhas">Campanhas</button>
+  </nav>
+
+  <main>
+    <section id="dashboard" class="page active">
+      <div class="cards">
+        <article class="card"><span>Clientes</span><strong id="countClientes">0</strong></article>
+        <article class="card"><span>Telas</span><strong id="countTelas">0</strong></article>
+        <article class="card"><span>Mídias</span><strong id="countMidias">0</strong></article>
+        <article class="card"><span>Campanhas</span><strong id="countCampanhas">0</strong></article>
+      </div>
+      <div class="panel">
+        <h2>Status das telas</h2>
+        <div id="dashboardTelas" class="list"></div>
+      </div>
+    </section>
+
+    <section id="clientes" class="page">
+      <div class="panel">
+        <h2>Novo cliente</h2>
+        <form id="formCliente" class="grid-form">
+          <input id="clienteNome" placeholder="Nome do cliente" required />
+          <input id="clienteContato" placeholder="Contato" />
+          <button class="primary" type="submit">Salvar cliente</button>
+        </form>
+      </div>
+      <div class="panel"><h2>Clientes cadastrados</h2><div id="listaClientes" class="list"></div></div>
+    </section>
+
+    <section id="telas" class="page">
+      <div class="panel">
+        <h2>Nova tela</h2>
+        <form id="formTela" class="grid-form">
+          <input id="telaNome" placeholder="Nome da tela" required />
+          <select id="telaCliente" required></select>
+          <input id="telaLocal" placeholder="Local de instalação" required />
+          <button class="primary" type="submit">Salvar tela</button>
+        </form>
+      </div>
+      <div class="panel"><h2>Telas cadastradas</h2><div id="listaTelas" class="list"></div></div>
+    </section>
+
+    <section id="midias" class="page">
+      <div class="panel">
+        <h2>Adicionar mídia</h2>
+        <form id="formMidia" class="grid-form">
+          <input id="midiaNome" placeholder="Nome da mídia" required />
+          <select id="midiaTipo">
+            <option value="imagem">Imagem</option>
+            <option value="video">Vídeo</option>
+          </select>
+          <input id="midiaUrl" placeholder="URL da imagem ou vídeo" required />
+          <input id="midiaDuracao" type="number" min="3" value="10" placeholder="Duração em segundos" />
+          <button class="primary" type="submit">Salvar mídia</button>
+        </form>
+        <p class="hint">Para este MVP, use links públicos de imagens ou vídeos MP4.</p>
+      </div>
+      <div class="panel"><h2>Biblioteca</h2><div id="listaMidias" class="list"></div></div>
+    </section>
+
+    <section id="campanhas" class="page">
+      <div class="panel">
+        <h2>Nova campanha</h2>
+        <form id="formCampanha" class="grid-form">
+          <input id="campanhaNome" placeholder="Nome da campanha" required />
+          <select id="campanhaTela" required></select>
+          <select id="campanhaMidia" multiple size="5" required></select>
+          <input id="campanhaInicio" type="date" required />
+          <input id="campanhaFim" type="date" required />
+          <button class="primary" type="submit">Salvar campanha</button>
+        </form>
+      </div>
+      <div class="panel"><h2>Campanhas</h2><div id="listaCampanhas" class="list"></div></div>
+    </section>
+  </main>
+
+  <div id="playerModal" class="modal hidden">
+    <div class="playerHeader">
+      <select id="playerTela"></select>
+      <button id="btnFecharPlayer">Fechar</button>
+    </div>
+    <div id="playerStage" class="playerStage">
+      <div class="emptyPlayer">Selecione uma tela com campanha ativa.</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

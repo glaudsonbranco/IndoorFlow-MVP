@@ -1,0 +1,9 @@
+{
+  "name": "IndoorFlow MVP",
+  "short_name": "IndoorFlow",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": []
+}
